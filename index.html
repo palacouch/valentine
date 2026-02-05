@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Valentine</title>
+
+<style>
+/* ---------- BASE ---------- */
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(circle at bottom, #3b0f23, #120009);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: "Georgia", serif;
+    color: #ffd1e8;
+}
+
+/* ---------- PETAL RAIN ---------- */
+.petal-rain span {
+    position: absolute;
+    top: -10%;
+    width: 12px;
+    height: 12px;
+    background: #ff8fc6;
+    opacity: 0.7;
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(45deg);
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+/* ---------- MAIN CONTAINER ---------- */
+.container {
+    text-align: center;
+    padding: 20px;
+    z-index: 2;
+    max-width: 420px;
+    width: 100%;
+}
+
+svg {
+    width: min(75vw, 320px);
+    height: auto;
+    cursor: pointer;
+}
+
+/* ---------- PEONY ---------- */
+.petal {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    transform: scale(0.12) translateY(40px);
+    opacity: 0;
+    transition: transform 1.8s ease-out, opacity 1.4s ease;
+}
+
+.petal ellipse {
+    filter: blur(0.6px);
+}
+
+.outer {
+    transition-delay: 0.2s;
+}
+
+.mid {
+    transition-delay: 0.8s;
+}
+
+.inner {
+    transition-delay: 1.4s;
+}
+
+.center {
+    fill: #ffd1e8;
+}
+
+.bloom .petal { opacity: 1; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2)); }
+
+/* ---------- OUTER PETALS ---------- */
+.bloom .p1  { transform: scale(1) rotate(-25deg); }
+.bloom .p2  { transform: scale(1) rotate(0deg); }
+.bloom .p3  { transform: scale(1) rotate(25deg); }
+.bloom .p4  { transform: scale(1) rotate(50deg); }
+.bloom .p5  { transform: scale(1) rotate(75deg); }
+.bloom .p6  { transform: scale(1) rotate(100deg); }
+.bloom .p7  { transform: scale(1) rotate(150deg); }
+.bloom .p8  { transform: scale(1) rotate(200deg); }
+.bloom .p9  { transform: scale(1) rotate(250deg); }
+.bloom .p31 { transform: scale(1) rotate(300deg); }
+
+/* ---------- MID PETALS ---------- */
+.bloom .p10 { transform: scale(1) rotate(-25deg); }
+.bloom .p11 { transform: scale(1) rotate(-0deg); }
+.bloom .p12 { transform: scale(1) rotate(25deg); }
+.bloom .p13 { transform: scale(1) rotate(50deg); }
+.bloom .p14 { transform: scale(1) rotate(100deg); }
+.bloom .p15 { transform: scale(1) rotate(150deg); }
+.bloom .p16 { transform: scale(1) rotate(200deg); }
+.bloom .p17 { transform: scale(1) rotate(250deg); }
+.bloom .p32 { transform: scale(1) rotate(300deg); }
+
+/* ---------- INNER PETALS ---------- */
+.bloom .p18 { transform: scale(1) rotate(50deg); }
+.bloom .p19 { transform: scale(1) rotate(75deg); }
+.bloom .p20 { transform: scale(1) rotate(100deg); }
+.bloom .p21 { transform: scale(1) rotate(125deg); }
+.bloom .p22 { transform: scale(1) rotate(150deg); }
+.bloom .p23 { transform: scale(1) rotate(175deg); }
+.bloom .p24 { transform: scale(1) rotate(200deg); }
+.bloom .p25 { transform: scale(1) rotate(225deg); }
+.bloom .p26 { transform: scale(1) rotate(250deg); }
+.bloom .p27 { transform: scale(1) rotate(275deg); }
+.bloom .p28 { transform: scale(1) rotate(300deg); }
+.bloom .p29 { transform: scale(1) rotate(325deg); }
+.bloom .p30 { transform: scale(1) rotate(350deg); }
+.bloom .p33 { transform: scale(1) rotate(25deg); }
+.bloom .p34 { transform: scale(1) rotate(0deg); }
+
+
+
+.center {
+    fill: #ffb3d9;
+    opacity: 0;
+    transition: opacity 1s ease;
+}
+
+.bloom .center {
+    opacity: 1;
+    transition-delay: 1.3s;
+}
+
+/* ---------- TEXT ---------- */
+#message {
+    margin-top: 16px;
+    font-size: clamp(1.3rem, 5vw, 1.8rem);
+    min-height: 2.4em;
+}
+
+/* ---------- BUTTONS ---------- */
+.buttons {
+    margin-top: 20px;
+    opacity: 0;
+    transition: opacity 1.2s ease;
+}
+
+.show-buttons { opacity: 1; }
+
+button {
+    width: 100%;
+    max-width: 260px;
+    background: linear-gradient(135deg, #ff5fa2, #ff8fc6);
+    border: none;
+    padding: 14px;
+    margin: 10px auto;
+    border-radius: 30px;
+    font-size: 1.05rem;
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(255,105,180,0.4);
+}
+
+/* ---------- FINAL SCREEN ---------- */
+.final {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at center, #ff5fa2, #120009);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 1.5s ease;
+    z-index: 5;
+}
+
+.final.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.final h1 {
+    font-size: clamp(2rem, 8vw, 3rem);
+    color: #fff;
+    margin: 0;
+}
+
+.final p {
+    margin-top: 10px;
+    font-size: 1.2rem;
+    opacity: 0.9;
+}
+
+/* ---------- FLOATING HEARTS ---------- */
+.heart {
+    position: absolute;
+    bottom: -20px;
+    font-size: 24px;
+    animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-120vh);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="petal-rain" id="rain"></div>
+
+<div class="container" id="flower">
+    <svg viewBox="-140 -140 280 280">
+
+  <!-- 🌸 OUTER PETALS – wide and gentle -->
+  <g class="petal outer p1"><ellipse cx="0" cy="-70" rx="42" ry="70" fill="#ff6fae"/></g>
+  <g class="petal outer p2"><ellipse cx="0" cy="-70" rx="40" ry="68" fill="#ff8fc6"/></g>
+  <g class="petal outer p3"><ellipse cx="0" cy="-70" rx="44" ry="72" fill="#ff6fae"/></g>
+  <g class="petal outer p4"><ellipse cx="0" cy="-70" rx="41" ry="69" fill="#ff9fd0"/></g>
+  <g class="petal outer p5"><ellipse cx="0" cy="-70" rx="43" ry="71" fill="#ff6fae"/></g>
+  <g class="petal outer p6"><ellipse cx="0" cy="-70" rx="42" ry="70" fill="#ff7bb8"/></g>
+  <g class="petal outer p7"><ellipse cx="0" cy="-70" rx="40" ry="69" fill="#ff8fc6"/></g>
+  <g class="petal outer p8"><ellipse cx="0" cy="-70" rx="41" ry="71" fill="#ff9fd0"/></g>
+  <g class="petal outer p9"><ellipse cx="0" cy="-70" rx="43" ry="70" fill="#ff85bd"/></g>
+  <g class="petal outer p31"><ellipse cx="0" cy="-70" rx="43" ry="70" fill="#ff85bd"/></g>
+
+  <!-- 🌸 MID PETALS – slightly smaller, overlapping, offset -->
+  <g class="petal mid p10"><ellipse cx="-6" cy="-50" rx="32" ry="54" fill="#ff7bb8"/></g>
+  <g class="petal mid p11"><ellipse cx="6" cy="-50" rx="31" ry="53" fill="#ff85bd"/></g>
+  <g class="petal mid p12"><ellipse cx="0" cy="-50" rx="30" ry="52" fill="#ff9fd0"/></g>
+  <g class="petal mid p13"><ellipse cx="3" cy="-48" rx="29" ry="50" fill="#ffb3d9"/></g>
+  <g class="petal mid p14"><ellipse cx="-3" cy="-48" rx="30" ry="51" fill="#ff8fc6"/></g>
+  <g class="petal mid p15"><ellipse cx="5" cy="-52" rx="28" ry="50" fill="#ffb3d9"/></g>
+  <g class="petal mid p16"><ellipse cx="-5" cy="-52" rx="29" ry="50" fill="#ffc1e1"/></g>
+  <g class="petal mid p17"><ellipse cx="0" cy="-50" rx="30" ry="52" fill="#ffd1e8"/></g>
+  <g class="petal mid p32"><ellipse cx="0" cy="-50" rx="30" ry="52" fill="#ffd1e8"/></g>
+
+  <!-- 🌸 INNER PETALS – ruffled, tightly packed -->
+  <g class="petal inner p18"><ellipse cx="0" cy="-30" rx="12" ry="32" fill="#ffb3d9"/></g>
+  <g class="petal inner p19"><ellipse cx="3" cy="-28" rx="13" ry="30" fill="#ffc1e1"/></g>
+  <g class="petal inner p20"><ellipse cx="-3" cy="-28" rx="12" ry="31" fill="#ffd1e8"/></g>
+  <g class="petal inner p21"><ellipse cx="2" cy="-26" rx="13" ry="28" fill="#ffb3d9"/></g>
+  <g class="petal inner p22"><ellipse cx="-2" cy="-26" rx="12" ry="27" fill="#ffc1e1"/></g>
+  <g class="petal inner p23"><ellipse cx="0" cy="-24" rx="13" ry="26" fill="#ffd1e8"/></g>
+  <g class="petal inner p24"><ellipse cx="1" cy="-22" rx="13" ry="24" fill="#ffc1e1"/></g>
+  <g class="petal inner p25"><ellipse cx="-1" cy="-22" rx="14" ry="23" fill="#ffb3d9"/></g>
+  <g class="petal inner p26"><ellipse cx="2" cy="-20" rx="13" ry="22" fill="#ffd1e8"/></g>
+  <g class="petal inner p27"><ellipse cx="-2" cy="-20" rx="13" ry="22" fill="#ffc1e1"/></g>
+  <g class="petal inner p28"><ellipse cx="0" cy="-18" rx="12" ry="20" fill="#ffb3d9"/></g>
+  <g class="petal inner p29"><ellipse cx="1" cy="-16" rx="13" ry="28" fill="#ffc1e1"/></g>
+  <g class="petal inner p30"><ellipse cx="-1" cy="-16" rx="13" ry="25" fill="#ffd1e8"/></g>
+  <g class="petal inner p33"><ellipse cx="-1" cy="-16" rx="12" ry="25" fill="#ffd1e8"/></g>
+  <g class="petal inner p34"><ellipse cx="-1" cy="-16" rx="13" ry="25" fill="#ffd1e8"/></g>
+
+  <!-- 🌸 CENTER – tiny circular core -->
+  <circle class="center" cx="0" cy="0" r="14"/>
+</svg>
+
+    <div id="message"></div>
+
+    <div class="buttons show-buttons">
+        <button onclick="end()">Yes 💕</button>
+        <button onclick="end()">Of course 💖</button>
+    </div>
+</div>
+
+<!-- FINAL SCREEN -->
+<div class="final" id="final">
+    <h1>I love you, Baby 💖</h1>
+    <p>Happy Valentine’s Day</p>
+</div>
+
+<audio id="music" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_7b7c5a9b5c.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const flower = document.getElementById("flower");
+const message = document.getElementById("message");
+const music = document.getElementById("music");
+const final = document.getElementById("final");
+
+let bloomed = false;
+const text = "Baby, will you be my Valentine? 💕";
+
+let i = 0;
+function typeText() {
+    if (i < text.length) {
+        message.textContent += text[i++];
+        setTimeout(typeText, 70);
+    }
+}
+typeText();
+music.play();
+
+/* CLICK TO BLOOM */
+flower.addEventListener("click", () => {
+    if (bloomed) return;     // bloom only once
+    bloomed = true;
+
+    flower.classList.add("bloom");  // 🌸 THIS triggers the bloom
+    music.play();
+
+    setTimeout(typeText, 1600);
+});
+
+/* ---------- PETAL RAIN ---------- */
+const rain = document.getElementById("rain");
+for (let i = 0; i < 22; i++) {
+    const p = document.createElement("span");
+    p.style.left = Math.random() * 100 + "vw";
+    p.style.animationDuration = 6 + Math.random() * 6 + "s";
+    rain.appendChild(p);
+}
+
+/* ---------- FINAL ---------- */
+function end() {
+    final.classList.add("show");
+
+    for (let i = 0; i < 18; i++) {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.textContent = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = 4 + Math.random() * 4 + "s";
+        final.appendChild(heart);
+    }
+}
+</script>
+
+</body>
+</html>
